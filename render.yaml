@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: cicd-security-auditor-api
+    env: python
+    rootDir: server
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: DATABASE_PATH
+        value: ./data/app.db
+
+  - type: static
+    name: cicd-security-auditor-frontend
+    rootDir: client
+    buildCommand: npm install && npm run build
+    staticPublishPath: dist
